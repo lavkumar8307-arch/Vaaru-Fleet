@@ -177,7 +177,7 @@ This is a prototype.
 - Md Sameer Nawaz
 - Shashank Singh
 
-Sreenidhi Institute of Science and Technology · AI and ML · NAYASA HackFest '26
+ NAYASA HackFest '26
 
 ---
 
