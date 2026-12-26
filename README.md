@@ -1,59 +1,61 @@
 # Vaaru Fleet
 
-**Battery-aware EV fleet management platform** — assigns a delivery job to a vehicle and driver only if the vehicle can complete the leg and still reach a charging pod with a **15% battery reserve** intact, with transparent per-vehicle reasoning.
+**Battery-aware dispatch for electric fleets.** Vaaru Fleet assigns a delivery job to a vehicle and a driver only if the vehicle can finish the leg and still keep a **15% battery reserve** on arrival, directly or after a charging stop. Every decision comes with a plain reason.
 
-Built by **Team GENESIS** for **NAYASA HackFest '26**.
+Built by **Team GENESIS** for **NAYASA HackFest '26** (Electric Vehicles track).
 
-- **Live Deployment:** https://vaaru-fleet.vercel.app
-- **Repository:** https://github.com/lavkumar8307-arch/Vaaru-Fleet
+- **Live demo:** https://vaaru-fleet.vercel.app
+- **Source:** https://github.com/lavkumar8307-arch/Vaaru-Fleet
+- **Docs:** [Architecture](docs/ARCHITECTURE.md) · [SRS](docs/SRS.md) · [Traceability](docs/TRACEABILITY.md) · [Repository blueprint](docs/BLUEPRINT.md)
 
----
-
-## System & Role Architecture
-
-```mermaid
-flowchart LR
-    Visitor["Visitor / Landing Page (/)"] --> Auth["Auth (/login, /signup)"]
-    Auth -->|Role: driver| Driver["Driver Dashboard (/driver)"]
-    Auth -->|Role: customer| Customer["Customer Dashboard (/customer)"]
-    Auth -->|Role: admin| Admin["Admin Command Center (/admin)"]
-
-    subgraph Engine["Core Dispatch Engine (src/engine)"]
-        Battery["battery.ts (SoH, Temp, Load, Speed)"]
-        Router["router.ts (Dijkstra + OSRM Routes)"]
-        Assign["assignment.ts (Reserve + Driver Tier)"]
-        Compare["ratedRangePlanner.ts (Baseline Comparison)"]
-    end
-
-    Driver --> Engine
-    Customer --> Engine
-    Admin --> Engine
-```
+> All vehicle, driver, and battery data is **synthetic**. The road network is real (Hyderabad, OSRM).
 
 ---
 
-## Battery-Aware Dispatch Flowchart
+## Why rated range is not enough
 
-Every job assignment runs through physics-based energy estimation, Dijkstra shortest-path routing, and a 15% post-leg pod-reachability check:
-
-```mermaid
-flowchart TD
-    Start(["New Job Request (Origin, Destination, Cargo kg, Temp C)"]) --> Route["Dijkstra Shortest Path on Hyderabad OSRM Graph"]
-    Route --> Energy["Compute Real-World Consumption: energyPerKm = baseRate * tempFactor * loadFactor * speedFactor"]
-    Energy --> DirectCheck{"Can vehicle finish leg AND reach nearest pod with >= 15% SoC?"}
-    DirectCheck -->|Yes| ScoreDriver["Score & Match Driver (50% Customer + 50% Company Rating)"]
-    DirectCheck -->|No| PodCheck{"Can vehicle reach a Charging Pod first and then finish with >= 15% reserve?"}
-    PodCheck -->|Yes| AddCharge["Insert Charging Stop (Top-up to 90% SoC)"]
-    AddCharge --> ScoreDriver
-    PodCheck -->|No| Reject["Reject Vehicle with Exact Reason (e.g. Arrives at 7% < 15% Reserve)"]
-    ScoreDriver --> Assign(["Assign Vehicle + Driver + Visible Reason"])
-```
+A vehicle's rated range assumes mild weather, no cargo, and a new battery. Real range drops with cold, heavy loads, high speed, and battery wear. A job can look possible on paper and then fail on the road. Vaaru Fleet estimates real energy use for each job before it is assigned.
 
 ---
 
-## Real-World Energy & Reserve Formulas
+## What it does
 
-Implemented in `src/engine/battery.ts`:
+1. **Estimates energy use.** Temperature, cargo weight, speed above 40 km/h, and battery health change the energy per km.
+2. **Plans the route.** Dijkstra's shortest-path algorithm runs over a Hyderabad road graph of 50 checkpoints, using precomputed OSRM road distances.
+3. **Checks the reserve.** The vehicle must keep at least 15% charge on arrival. If it cannot, the planner inserts a charging pod before the leg and tops up to 90%.
+4. **Matches a driver.** Drivers are scored 50% on customer rating and 50% on company record, and placed in tiers from Beginner to Grandmaster. Harder jobs go to higher tiers.
+5. **Explains the result.** Each accept or reject states the reason, for example *"Arrives at 7%, below the 15% reserve."*
+6. **Compares with rated range.** The same jobs can be planned with rated range, so the difference is visible.
+
+---
+
+## Three ways in
+
+| Role | What they see | Route |
+|---|---|---|
+| **Driver** | Map, route, battery, pod, earnings, tier | `/driver` |
+| **Customer** | Driver's position, arrival time, cost | `/customer` |
+| **Administrator** | Fleet of 10, drivers, allocation, alerts, simulation | `/admin` |
+
+Sign in at `/login`, or create an account at `/signup`.
+
+---
+
+## Demo accounts
+
+Password for all demo accounts: **`Demo123!`**
+
+| Role | Email |
+|---|---|
+| Driver | `driver@vaarufleet.com` |
+| Customer | `customer@vaarufleet.com` |
+| Administrator | `admin@vaarufleet.com` |
+
+---
+
+## Energy and reserve formulas
+
+Source: `src/engine/battery.ts`
 
 ```text
 tempFactor  = 1 + 0.015 * max(0, 20 - tempC)
@@ -63,90 +65,122 @@ energyPerKm = baseRate * tempFactor * loadFactor * speedFactor
 rangeKm     = (batteryKWh * soh * charge) / energyPerKm
 ```
 
-- **Minimum Reserve (`RESERVE_CHARGE`):** `15%` (`0.15`)
-- **Pod Charge Target (`TARGET_POD_CHARGE`):** `90%` (`0.90`)
-- **Driver Score:** `50%` customer rating + `50%` company record (`0–100`), matching harder jobs to higher driver tiers (`Beginner`, `Novice`, `Regular`, `Pro`, `Expert`, `Grandmaster`).
+| Constant | Value | Meaning |
+|---|---|---|
+| `RESERVE_CHARGE` | 0.15 | Minimum charge on arrival |
+| `TARGET_POD_CHARGE` | 0.90 | Charge after a pod stop |
+
+Driver score: `0.5 × customerScore + 0.5 × companyScore`, each scaled 0–100.
 
 ---
 
-## Synthetic Dataset (Hyderabad)
+## Synthetic dataset
 
-All operational data is synthetic and stored locally in `src/data/`:
+| Asset | Count | File |
+|---|---|---|
+| Checkpoints | 50 | `src/data/checkpoints.json` |
+| Charging pods | 4 | `src/data/pods.json` |
+| Electric vehicles | 10 | `src/data/vehicles.json` |
+| Drivers | 20 | `src/data/drivers.json` |
+| Precomputed road routes | per pair | `src/data/routes.json` |
 
-| Asset | Count | Details |
-| :--- | :--- | :--- |
-| **Checkpoints** | `50` | Hyderabad road network nodes (`checkpoints.json`) |
-| **Charging Pods** | `4` | Strategic fast-charging hubs (`pods.json`) |
-| **EV Fleet** | `10` | `EV405` (Balanced), `EV220 Sprint` (Fastest), `EV610 Long` (Longest Range), `EV150 Drop` (Small Parcels) |
-| **Drivers** | `20` | Tiered from `Beginner` to `Grandmaster` (`drivers.json`) |
-| **OSRM Routes** | Precomputed | Road distances and polylines (`routes.json`) |
-
----
-
-## Tech Stack
-
-- **Frontend:** React 18, TypeScript (strict), Vite 6, Tailwind CSS v4, React Router v7
-- **Maps & Visualization:** Leaflet + OpenStreetMap, GSAP, Motion, OGL, Lucide Icons
-- **Testing:** Vitest
+Models: **EV405** (balanced), **EV220 Sprint** (fastest burst), **EV610 Long** (longest range), **EV150 Drop** (small parcels).
 
 ---
 
-## Project Structure
+## Tech stack
+
+- **App:** React 18, TypeScript (strict), Vite 6, Tailwind CSS v4, React Router v7
+- **Maps:** Leaflet with OpenStreetMap, OSRM for road distances (precomputed)
+- **Motion:** GSAP, Motion, OGL
+- **Icons:** Lucide
+- **Tests:** Vitest
+- **Hosting:** Vercel (static SPA)
+
+---
+
+## Project structure
 
 ```text
-Vaaru Fleet/
-├── public/images/          # Hero, role-carousel, and map visual assets
-├── scripts/                # OSRM route generation script
+Vaaru-Fleet/
+├── docs/                 # Architecture, SRS, traceability, blueprint
+├── public/images/        # Hero, role, and map images
+├── scripts/              # generate-osrm-routes.mjs
 ├── src/
-│   ├── components/         # UI components (FleetMap, JobPanel, SimulationBar, FlexCarousel, LiquidDrag, etc.)
-│   ├── context/            # AuthContext (role-based session state)
-│   ├── data/               # Synthetic Hyderabad checkpoints, pods, vehicles, drivers, routes
-│   ├── engine/             # battery.ts, router.ts, assignment.ts, ratedRangePlanner.ts + __tests__/
-│   ├── hooks/              # useSimulation.ts
-│   ├── pages/              # LandingPage, LoginPage, SignupPage, DriverDashboard, CustomerDashboard, AdminDashboard
-│   └── types/              # TypeScript domain types
-├── backend/                # Companion backend service workspace
-├── frontend/               # Companion frontend workspace
-├── vercel.json             # SPA rewrite rules for Vercel
+│   ├── engine/           # battery, router, assignment, rated-range planner, tests
+│   ├── data/             # Checkpoints, pods, vehicles, drivers, routes (JSON)
+│   ├── components/       # Map, driver view, simulation bar, comparison, UI
+│   ├── context/          # Role-based session (AuthContext)
+│   ├── hooks/            # useSimulation
+│   ├── pages/            # Landing, login, signup, driver, customer, admin
+│   └── types/            # Domain types
+├── vercel.json           # SPA rewrites
 └── package.json
 ```
 
+The repository also contains a companion client-server version in `backend/` and `frontend/`. See [Architecture](docs/ARCHITECTURE.md#2-two-codebases-in-one-repository) for how the two relate.
+
 ---
 
-## Getting Started
+## Getting started
 
-### Prerequisites
-- Node.js 20+
-- npm
-
-### Install & Run Locally
+Requires Node.js 20 or newer.
 
 ```bash
 npm install
-npm run dev
+npm run dev          # http://localhost:5173
 ```
 
-### Build & Test
+### Scripts
 
-```bash
-npm run build   # Type-checks with tsc -b and builds dist/ with Vite
-npm test        # Runs Vitest suite (battery.test.ts & comparison.test.ts)
-```
-
-### Regenerate OSRM Routes (Optional)
-
-```bash
-npm run generate-routes
-```
+| Command | What it does |
+|---|---|
+| `npm run dev` | Start the dev server |
+| `npm run build` | Type-check with `tsc -b`, then build with Vite |
+| `npm test` | Run the Vitest suite |
+| `npm run generate-routes` | Regenerate `routes.json` from an OSRM server (optional) |
 
 ---
 
-## Demo Accounts
+## Testing
 
-Use password **`Demo123!`** on `/login`:
+```bash
+npm test
+```
 
-| Role | Email | Route |
-| :--- | :--- | :--- |
-| **Driver** | `driver@vaarufleet.com` | `/driver` |
-| **Customer** | `customer@vaarufleet.com` | `/customer` |
-| **Administrator** | `admin@vaarufleet.com` | `/admin` |
+Current tests cover the battery model (`battery.test.ts`) and the comparison between rated range and Vaaru Fleet (`comparison.test.ts`). Routing and assignment tests are listed in [Traceability](docs/TRACEABILITY.md) as next steps.
+
+---
+
+## Deployment
+
+The app is a static build deployed on Vercel. `vercel.json` rewrites all paths to `index.html`, so `/driver` and the other routes load directly.
+
+---
+
+## Limitations
+
+This is a prototype.
+
+- Sign-in is client-side for demonstration. It is not a real identity system.
+- No real vehicle telemetry. Positions and battery levels come from the simulation.
+- No payments. The cost shown is calculated only.
+- Pods are treated as always free. Queueing is simulated, not measured.
+- The temperature factor only adds energy below 20 °C. The SRS describes a linear factor. See [SRS section 6](docs/SRS.md#6-calculations).
+
+---
+
+## Team GENESIS
+
+- CH V N S Sree Chakri
+- Lav Kumar Singh
+- Md Sameer Nawaz
+- Shashank Singh
+
+Sreenidhi Institute of Science and Technology · AI and ML · NAYASA HackFest '26
+
+---
+
+## Licence
+
+Prototype for a hackathon. Add a licence before publishing for reuse.
