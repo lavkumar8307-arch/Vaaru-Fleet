@@ -1,5 +1,5 @@
 import { BarChart3, CheckCircle2, ShieldAlert, X, Zap } from 'lucide-react';
-import type { ComparisonReport } from '../engine/ratedRangePlanner';
+import type { ComparisonReport } from '../../engine/ratedRangePlanner';
 
 interface ComparisonModalProps {
   report: ComparisonReport;

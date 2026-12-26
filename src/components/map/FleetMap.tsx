@@ -9,7 +9,7 @@ import type {
   RouteGraph,
   Vehicle,
   VehicleStatus,
-} from '../types/fleet';
+} from '../../types/fleet';
 
 const HYDERABAD_CENTER: [number, number] = [17.415, 78.448];
 

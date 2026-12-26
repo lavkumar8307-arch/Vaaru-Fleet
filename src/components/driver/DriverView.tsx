@@ -1,8 +1,8 @@
 import { Award, BatteryCharging, MapPin, Navigation, ShieldCheck, User } from 'lucide-react';
-import { calcDriverScore } from '../engine/assignment';
-import { calcRangeKm } from '../engine/battery';
-import type { ActiveMission } from '../hooks/useSimulation';
-import type { Driver, Vehicle } from '../types/fleet';
+import { calcDriverScore } from '../../engine/assignment';
+import { calcRangeKm } from '../../engine/battery';
+import type { ActiveMission } from '../../hooks/useSimulation';
+import type { Driver, Vehicle } from '../../types/fleet';
 
 interface DriverViewProps {
   drivers: Driver[];

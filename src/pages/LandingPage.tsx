@@ -13,9 +13,9 @@ import {
   Users,
   Zap,
 } from 'lucide-react';
-import FlexCarousel from '../components/FlexCarousel';
-import LiquidDrag from '../components/LiquidDrag';
-import { ParallaxHero } from '../components/ParallaxHero';
+import FlexCarousel from '../components/ui/FlexCarousel';
+import LiquidDrag from '../components/ui/LiquidDrag';
+import { ParallaxHero } from '../components/landing/ParallaxHero';
 import HowItWorks, { type Step } from '../components/ui/how-it-works';
 
 const STATS = [
