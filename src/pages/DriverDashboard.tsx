@@ -11,7 +11,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { DashboardLayout, type NavItem } from '../components/DashboardLayout';
-import { FleetMap } from '../components/FleetMap';
+import { FleetMap } from '../components/map/FleetMap';
 import { useAuth } from '../context/AuthContext';
 import checkpointsData from '../data/checkpoints.json';
 import driversData from '../data/drivers.json';

@@ -1,6 +1,6 @@
 import { Navigate } from 'react-router-dom';
 import type { ReactNode } from 'react';
-import { getDashboardPath, useAuth, type AuthRole } from '../context/AuthContext';
+import { getDashboardPath, useAuth, type AuthRole } from '../../context/AuthContext';
 
 interface ProtectedRouteProps {
   allowedRole: AuthRole;

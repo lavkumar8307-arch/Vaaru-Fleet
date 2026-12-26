@@ -13,7 +13,7 @@ import type {
   Driver,
   JobDifficulty,
   JobRequest,
-} from '../types/fleet';
+} from '../../types/fleet';
 
 interface JobPanelProps {
   checkpoints: Checkpoint[];
