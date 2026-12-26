@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#111111"/>
+  <rect x="48" y="48" width="704" height="504" rx="24" fill="#171717" stroke="#262626" stroke-width="2"/>
+  <circle cx="400" cy="250" r="96" fill="none" stroke="#10b981" stroke-width="6"/>
+  <path d="M412 195 L370 256 H402 L388 305 L434 244 H402 Z" fill="#10b981"/>
+  <text x="400" y="405" fill="#ffffff" font-family="system-ui, sans-serif" font-size="30" font-weight="700" text-anchor="middle">4 Charging Pods</text>
+  <text x="400" y="445" fill="#a3a3a3" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">Gachibowli · Panjagutta · Secunderabad · LB Nagar</text>
+</svg>

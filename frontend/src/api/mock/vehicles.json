@@ -1,0 +1,13 @@
+[
+  { "id": "EV-001", "model": "EV405", "batteryLevel": 100, "soh": 0.94, "status": "ready", "weightKg": 142, "predictedRangeKm": 141.2, "synthetic": true },
+  { "id": "EV-002", "model": "EV220 Sprint", "batteryLevel": 60, "soh": 0.91, "status": "charging", "weightKg": 118, "predictedRangeKm": 48.6, "synthetic": true },
+  { "id": "EV-003", "model": "EV610 Long", "batteryLevel": 50, "soh": 0.97, "status": "working", "weightKg": 185, "predictedRangeKm": 98.4, "synthetic": true },
+  { "id": "EV-004", "model": "EV150 Drop", "batteryLevel": 100, "soh": 0.88, "status": "ready", "weightKg": 96, "predictedRangeKm": 70.1, "synthetic": true },
+  { "id": "EV-005", "model": "EV405", "batteryLevel": 60, "soh": 0.96, "status": "resting", "weightKg": 157, "predictedRangeKm": 85.3, "synthetic": true },
+  { "id": "EV-006", "model": "EV220 Sprint", "batteryLevel": 100, "soh": 0.93, "status": "ready", "weightKg": 109, "predictedRangeKm": 92.7, "synthetic": true },
+  { "id": "EV-007", "model": "EV610 Long", "batteryLevel": 50, "soh": 0.89, "status": "maintenance", "weightKg": 174, "predictedRangeKm": 76.0, "synthetic": true },
+  { "id": "EV-008", "model": "EV150 Drop", "batteryLevel": 60, "soh": 0.95, "status": "working", "weightKg": 88, "predictedRangeKm": 44.9, "synthetic": true },
+  { "id": "EV-009", "model": "EV405", "batteryLevel": 100, "soh": 0.92, "status": "ready", "weightKg": 133, "predictedRangeKm": 138.5, "synthetic": true },
+  { "id": "EV-010", "model": "EV220 Sprint", "batteryLevel": 50, "soh": 0.98, "status": "charging", "weightKg": 121, "predictedRangeKm": 46.2, "synthetic": true }
+]
+

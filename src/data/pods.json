@@ -1,0 +1,38 @@
+[
+  {
+    "id": "POD-1",
+    "name": "Gachibowli SuperPod",
+    "checkpointId": "CP-02",
+    "lat": 17.4401,
+    "lng": 78.3489,
+    "powerKw": 120,
+    "slots": 4
+  },
+  {
+    "id": "POD-2",
+    "name": "Panjagutta Central Pod",
+    "checkpointId": "CP-06",
+    "lat": 17.4259,
+    "lng": 78.4512,
+    "powerKw": 90,
+    "slots": 4
+  },
+  {
+    "id": "POD-3",
+    "name": "Secunderabad Rail Pod",
+    "checkpointId": "CP-09",
+    "lat": 17.4344,
+    "lng": 78.5013,
+    "powerKw": 90,
+    "slots": 3
+  },
+  {
+    "id": "POD-4",
+    "name": "LB Nagar East Pod",
+    "checkpointId": "CP-14",
+    "lat": 17.3457,
+    "lng": 78.5522,
+    "powerKw": 120,
+    "slots": 4
+  }
+]

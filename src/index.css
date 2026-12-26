@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+/* Clean minimalist grayscale-tinted OpenStreetMap tiles for B&W SaaS UI */
+.vaaru-minimal-tiles {
+  filter: grayscale(85%) contrast(102%) brightness(102%);
+}
+
+.leaflet-container {
+  background: #f5f5f5;
+  font-family: inherit;
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: #ffffff;
+  color: #111111;
+  border: 1px solid #e5e5e5;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}

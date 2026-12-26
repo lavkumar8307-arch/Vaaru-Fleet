@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#111111"/>
+  <rect x="48" y="48" width="704" height="504" rx="24" fill="#171717" stroke="#262626" stroke-width="2"/>
+  <rect x="200" y="190" width="180" height="120" rx="14" fill="#262626"/>
+  <rect x="420" y="190" width="180" height="120" rx="14" fill="#262626"/>
+  <text x="290" y="255" fill="#10b981" font-family="system-ui, sans-serif" font-size="28" font-weight="700" text-anchor="middle">EV610 Long</text>
+  <text x="510" y="255" fill="#ffffff" font-family="system-ui, sans-serif" font-size="28" font-weight="700" text-anchor="middle">EV220 Sprint</text>
+  <text x="400" y="405" fill="#ffffff" font-family="system-ui, sans-serif" font-size="30" font-weight="700" text-anchor="middle">4 EV Fleet Classes</text>
+  <text x="400" y="445" fill="#a3a3a3" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">EV405 · EV220 Sprint · EV610 Long · EV150 Drop</text>
+</svg>

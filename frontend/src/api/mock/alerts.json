@@ -1,0 +1,5 @@
+[
+  { "id": "ALT-001", "vehicleId": "EV-007", "type": "maintenance", "message": "Something is wrong, check this vehicle", "timestamp": "2026-12-26T08:40:00.000Z", "synthetic": true },
+  { "id": "ALT-002", "vehicleId": "EV-002", "type": "shortfall", "message": "Predicted to arrive with about 9%, below the 15% reserve", "timestamp": "2026-12-26T08:55:00.000Z", "synthetic": true }
+]
+

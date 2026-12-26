@@ -1,0 +1,22 @@
+[
+  { "id": "DRV-01", "name": "Aarav Reddy", "customerRating": 94, "companyRecord": 92, "level": "Grandmaster", "completedJobs": 412, "status": "available" },
+  { "id": "DRV-02", "name": "Meera Nair", "customerRating": 90, "companyRecord": 88, "level": "Expert", "completedJobs": 295, "status": "available" },
+  { "id": "DRV-03", "name": "Vikram Rao", "customerRating": 86, "companyRecord": 84, "level": "Pro", "completedJobs": 184, "status": "available" },
+  { "id": "DRV-04", "name": "Sana Begum", "customerRating": 91, "companyRecord": 93, "level": "Grandmaster", "completedJobs": 389, "status": "available" },
+  { "id": "DRV-05", "name": "Karthik Varma", "customerRating": 82, "companyRecord": 79, "level": "Regular", "completedJobs": 122, "status": "available" },
+  { "id": "DRV-06", "name": "Divya Kulkarni", "customerRating": 88, "companyRecord": 90, "level": "Expert", "completedJobs": 267, "status": "available" },
+  { "id": "DRV-07", "name": "Rohan Sharma", "customerRating": 78, "companyRecord": 81, "level": "Regular", "completedJobs": 108, "status": "available" },
+  { "id": "DRV-08", "name": "Ananya Iyer", "customerRating": 74, "companyRecord": 72, "level": "Novice", "completedJobs": 49, "status": "available" },
+  { "id": "DRV-09", "name": "Imran Khan", "customerRating": 85, "companyRecord": 87, "level": "Pro", "completedJobs": 176, "status": "available" },
+  { "id": "DRV-10", "name": "Pooja Deshmukh", "customerRating": 68, "companyRecord": 70, "level": "Beginner", "completedJobs": 18, "status": "available" },
+  { "id": "DRV-11", "name": "Nikhil Joshi", "customerRating": 92, "companyRecord": 89, "level": "Expert", "completedJobs": 281, "status": "available" },
+  { "id": "DRV-12", "name": "Harsha Vardhan", "customerRating": 79, "companyRecord": 76, "level": "Regular", "completedJobs": 115, "status": "available" },
+  { "id": "DRV-13", "name": "Zoya Siddiqui", "customerRating": 87, "companyRecord": 85, "level": "Pro", "completedJobs": 193, "status": "available" },
+  { "id": "DRV-14", "name": "Pranav Menon", "customerRating": 71, "companyRecord": 75, "level": "Novice", "completedJobs": 54, "status": "available" },
+  { "id": "DRV-15", "name": "Sneha Patel", "customerRating": 96, "companyRecord": 95, "level": "Grandmaster", "completedJobs": 450, "status": "available" },
+  { "id": "DRV-16", "name": "Arjun Goud", "customerRating": 64, "companyRecord": 66, "level": "Beginner", "completedJobs": 14, "status": "available" },
+  { "id": "DRV-17", "name": "Lavanya Krishnan", "customerRating": 84, "companyRecord": 86, "level": "Pro", "completedJobs": 168, "status": "available" },
+  { "id": "DRV-18", "name": "Siddharth Verma", "customerRating": 76, "companyRecord": 78, "level": "Regular", "completedJobs": 97, "status": "available" },
+  { "id": "DRV-19", "name": "Fatima Ali", "customerRating": 73, "companyRecord": 71, "level": "Novice", "completedJobs": 41, "status": "off_duty" },
+  { "id": "DRV-20", "name": "Rahul Choudhary", "customerRating": 89, "companyRecord": 91, "level": "Expert", "completedJobs": 259, "status": "available" }
+]

@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+/*
+ * Colour variables. :root holds the light palette and .dark holds the dark palette,
+ * as specified. The app defaults to dark, so add class="dark" to the <html> element.
+ */
+:root {
+  --background: #f4f8fb;
+  --card: #ffffff;
+  --text: #0b1b2b;
+  --muted: #4a6078;
+  --border: #c9d8e6;
+  --safe: #0f9f88;
+  --risk: #b26a00;
+}
+
+.dark {
+  --background: #0b1b2b;
+  --card: #15314d;
+  --text: #f2f7fa;
+  --muted: #9fb3c8;
+  --border: #24466a;
+  --safe: #2ee6c5;
+  --risk: #ffb547;
+}
+
+/* Lets dark: variants follow the .dark class. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Maps the variables into Tailwind so bg-card, text-muted, text-safe and similar classes work. */
+@theme inline {
+  --color-background: var(--background);
+  --color-card: var(--card);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-safe: var(--safe);
+  --color-risk: var(--risk);
+
+  --font-sans: Calibri, "Segoe UI", Arial, sans-serif;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  body {
+    font-family: Calibri, "Segoe UI", Arial, sans-serif;
+    background-color: var(--background);
+    color: var(--text);
+  }
+}
+
+@layer components {
+  .topbar {
+    @apply flex items-center justify-between border-b border-border bg-card px-6 py-3 text-text;
+  }
+
+  .card {
+    @apply rounded-xl border border-border bg-card p-4 text-text shadow-sm;
+  }
+
+  .badge {
+    @apply inline-flex items-center rounded-full border border-border px-2.5 py-0.5 text-xs font-medium text-muted;
+  }
+
+  .badge-safe {
+    @apply border-safe text-safe;
+  }
+
+  .badge-risk {
+    @apply border-risk text-risk;
+  }
+
+  .centered {
+    @apply flex min-h-screen items-center justify-center;
+  }
+
+  .btn {
+    @apply inline-flex cursor-pointer items-center justify-center rounded-lg border border-border bg-card px-4 py-2 text-sm font-medium text-text transition-colors hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply border-safe bg-safe text-background;
+  }
+}
+

@@ -1,0 +1,14 @@
+{
+  "synthetic": true,
+  "jobId": "JOB-001",
+  "status": "allocated",
+  "vehicleId": "EV-003",
+  "vehicleModel": "EV610 Long",
+  "driverId": "DRV-003",
+  "driverName": "Driver 03",
+  "currentLocationId": "CP-02",
+  "dropoffId": "CP-05",
+  "etaMinutes": 22,
+  "cost": 412.5
+}
+

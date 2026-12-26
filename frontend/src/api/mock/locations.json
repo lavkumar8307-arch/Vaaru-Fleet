@@ -1,0 +1,15 @@
+{
+  "synthetic": true,
+  "checkpoints": [
+    { "id": "CP-01", "name": "Checkpoint 01", "latitude": 12.9412, "longitude": 80.1786, "type": "checkpoint", "synthetic": true },
+    { "id": "CP-02", "name": "Checkpoint 02", "latitude": 13.0218, "longitude": 80.2243, "type": "checkpoint", "synthetic": true },
+    { "id": "CP-03", "name": "Checkpoint 03", "latitude": 12.9876, "longitude": 80.2609, "type": "checkpoint", "synthetic": true },
+    { "id": "CP-04", "name": "Checkpoint 04", "latitude": 13.0655, "longitude": 80.1978, "type": "checkpoint", "synthetic": true },
+    { "id": "CP-05", "name": "Checkpoint 05", "latitude": 13.0034, "longitude": 80.2891, "type": "checkpoint", "synthetic": true }
+  ],
+  "pods": [
+    { "id": "POD-01", "name": "Pod 01", "latitude": 12.9412, "longitude": 80.1786, "type": "pod", "synthetic": true },
+    { "id": "POD-02", "name": "Pod 02", "latitude": 13.0218, "longitude": 80.2243, "type": "pod", "synthetic": true }
+  ]
+}
+

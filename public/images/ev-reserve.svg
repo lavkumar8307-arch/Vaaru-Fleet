@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#111111"/>
+  <rect x="48" y="48" width="704" height="504" rx="24" fill="#171717" stroke="#262626" stroke-width="2"/>
+  <rect x="240" y="190" width="320" height="120" rx="18" fill="none" stroke="#ffffff" stroke-width="6"/>
+  <rect x="560" y="225" width="18" height="50" rx="6" fill="#ffffff"/>
+  <rect x="258" y="208" width="220" height="84" rx="10" fill="#10b981"/>
+  <text x="400" y="395" fill="#ffffff" font-family="system-ui, sans-serif" font-size="30" font-weight="700" text-anchor="middle">15% Battery Reserve</text>
+  <text x="400" y="435" fill="#a3a3a3" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">Zero Stranded Vehicles · Nearest-Pod Verified</text>
+</svg>

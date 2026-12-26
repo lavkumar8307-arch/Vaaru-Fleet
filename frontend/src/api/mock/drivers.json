@@ -1,0 +1,23 @@
+[
+  { "id": "DRV-001", "name": "Driver 01", "level": "Pro", "score": 64.2, "earnings": 3120, "synthetic": true },
+  { "id": "DRV-002", "name": "Driver 02", "level": "Regular", "score": 48.7, "earnings": 2270, "synthetic": true },
+  { "id": "DRV-003", "name": "Driver 03", "level": "Expert", "score": 81.5, "earnings": 4410, "synthetic": true },
+  { "id": "DRV-004", "name": "Driver 04", "level": "Novice", "score": 27.0, "earnings": 980, "synthetic": true },
+  { "id": "DRV-005", "name": "Driver 05", "level": "Beginner", "score": 12.4, "earnings": 410, "synthetic": true },
+  { "id": "DRV-006", "name": "Driver 06", "level": "Regular", "score": 52.9, "earnings": 2635, "synthetic": true },
+  { "id": "DRV-007", "name": "Driver 07", "level": "Pro", "score": 66.3, "earnings": 3380, "synthetic": true },
+  { "id": "DRV-008", "name": "Driver 08", "level": "Grandmaster", "score": 93.1, "earnings": 5240, "synthetic": true },
+  { "id": "DRV-009", "name": "Driver 09", "level": "Novice", "score": 35.8, "earnings": 1510, "synthetic": true },
+  { "id": "DRV-010", "name": "Driver 10", "level": "Regular", "score": 44.6, "earnings": 1995, "synthetic": true },
+  { "id": "DRV-011", "name": "Driver 11", "level": "Expert", "score": 77.0, "earnings": 4075, "synthetic": true },
+  { "id": "DRV-012", "name": "Driver 12", "level": "Beginner", "score": 6.8, "earnings": 220, "synthetic": true },
+  { "id": "DRV-013", "name": "Driver 13", "level": "Pro", "score": 61.7, "earnings": 2890, "synthetic": true },
+  { "id": "DRV-014", "name": "Driver 14", "level": "Novice", "score": 22.5, "earnings": 1130, "synthetic": true },
+  { "id": "DRV-015", "name": "Driver 15", "level": "Regular", "score": 57.3, "earnings": 2540, "synthetic": true },
+  { "id": "DRV-016", "name": "Driver 16", "level": "Expert", "score": 79.9, "earnings": 4290, "synthetic": true },
+  { "id": "DRV-017", "name": "Driver 17", "level": "Beginner", "score": 15.2, "earnings": 605, "synthetic": true },
+  { "id": "DRV-018", "name": "Driver 18", "level": "Pro", "score": 70.4, "earnings": 3615, "synthetic": true },
+  { "id": "DRV-019", "name": "Driver 19", "level": "Regular", "score": 41.1, "earnings": 1790, "synthetic": true },
+  { "id": "DRV-020", "name": "Driver 20", "level": "Novice", "score": 31.6, "earnings": 1340, "synthetic": true }
+]
+

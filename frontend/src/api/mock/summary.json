@@ -1,0 +1,19 @@
+{
+  "synthetic": true,
+  "jobsCompleted": 14,
+  "strandedVehicles": 1,
+  "totalWaitingMinutes": 37,
+  "degradationByVehicle": {
+    "EV-001": 0.0012,
+    "EV-002": 0.0018,
+    "EV-003": 0.0009,
+    "EV-004": 0.0021,
+    "EV-005": 0.0011,
+    "EV-006": 0.0015,
+    "EV-007": 0.0024,
+    "EV-008": 0.0013,
+    "EV-009": 0.0014,
+    "EV-010": 0.0008
+  }
+}
+

@@ -1,0 +1,7 @@
+[
+  { "id": "MSG-001", "jobId": "JOB-001", "sender": "customer", "text": "Hi, is my parcel on its way?", "timestamp": "2026-12-26T09:14:00.000Z", "synthetic": true },
+  { "id": "MSG-002", "jobId": "JOB-001", "sender": "driver", "text": "Yes, I have collected it and I am on the way now.", "timestamp": "2026-12-26T09:15:30.000Z", "synthetic": true },
+  { "id": "MSG-003", "jobId": "JOB-001", "sender": "customer", "text": "Great, thank you. Will it arrive before noon?", "timestamp": "2026-12-26T09:16:10.000Z", "synthetic": true },
+  { "id": "MSG-004", "jobId": "JOB-001", "sender": "driver", "text": "Expected around 22 minutes from now.", "timestamp": "2026-12-26T09:17:45.000Z", "synthetic": true }
+]
+
